@@ -80,7 +80,7 @@ def test_create_transaction(token):
     headers = {"Authorization": f"Bearer {token}"}
     
     try:
-        response = requests.post(f"{BASE_URL}/transactions/", json=transaction_data, headers=headers)
+        response = requests.post(f"{BASE_URL}/transactions", json=transaction_data, headers=headers)
         if response.status_code == 200:
             print("✅ Transaction creation passed")
             print(f"Response: {response.json()}")
@@ -97,7 +97,7 @@ def test_get_transactions(token):
     headers = {"Authorization": f"Bearer {token}"}
     
     try:
-        response = requests.get(f"{BASE_URL}/transactions/", headers=headers)
+        response = requests.get(f"{BASE_URL}/transactions", headers=headers)
         if response.status_code == 200:
             print("✅ Get transactions passed")
             data = response.json()
